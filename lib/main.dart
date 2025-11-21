@@ -9,18 +9,13 @@ class FlashChat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData.dark().copyWith(
-        textTheme: TextTheme(
-          bodyMedium: TextStyle(color: Colors.black54),
-        ),
-      ),
-      initialRoute: 'welcomescreen',
+      
+      initialRoute: WelcomeScreen.id,
       routes: {
-        'welcomescreen': (context) => WelcomeScreen(),
-        'loginscreen': (context) => LoginScreen(),
-        'registerscreen': (context) => RegistrationScreen(),
-        'chatscreen': (context) => ChatScreen(),
-        'flashchat': (context) => WelcomeScreen(),
+        WelcomeScreen.id: (context) => WelcomeScreen(),
+        LoginScreen.id: (context) => LoginScreen(),
+        RegistrationScreen.id: (context) => RegistrationScreen(),
+        ChatScreen.id: (context) => ChatScreen(),
 
       },
 
