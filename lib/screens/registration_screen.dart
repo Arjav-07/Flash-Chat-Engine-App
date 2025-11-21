@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flash_chat/components/rounded_button.dart';
 import 'package:flash_chat/constants.dart';
+import 'package:flash_chat/screens/chat_screen.dart';
 import 'package:flutter/material.dart';
 
 class RegistrationScreen extends StatefulWidget {
@@ -67,7 +68,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 try {
                   final newUser = await _auth.createUserWithEmailAndPassword(email: emaill, password: password);
                   if (newUser != null) {
-                    Navigator.pushNamed(context, 'chat_screen');
+                    Navigator.pushNamed(context, ChatScreen.id);
                   }
                 } catch (e) {
                   print(e);

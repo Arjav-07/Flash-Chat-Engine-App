@@ -16,14 +16,14 @@ class _ChatScreenState extends State<ChatScreen> {
     getCurrentUser();
   }
   final _auth = FirebaseAuth.instance; // FirebaseAuth instance
-  FirebaseUser loggedInUser;
+  User? loggedInUser;
 
   void getCurrentUser() async {
     try {
       final user = _auth.currentUser;
       if (user != null) {
         loggedInUser = user;
-        print(loggedInUser.email);
+        print(loggedInUser!.email);
       }
     } catch (e) {
       print(e);
